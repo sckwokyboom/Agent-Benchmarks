@@ -1,0 +1,11 @@
+rootProject.name = 'codefixes-benchmark'
+
+include 'bench-core'
+include 'bench-io'
+include 'bench-dataset'
+include 'bench-retrieval'
+include 'bench-augmentation'
+include 'bench-llm'
+include 'bench-metrics'
+include 'bench-runner'
+include 'bench-cli'

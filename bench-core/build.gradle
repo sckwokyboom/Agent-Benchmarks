@@ -1,0 +1,9 @@
+dependencies {
+    api 'com.fasterxml.jackson.core:jackson-databind:2.18.2'
+    api 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.2'
+    api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2'
+    api 'org.slf4j:slf4j-api:2.0.16'
+    api 'jakarta.validation:jakarta.validation-api:3.1.0'
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.2.Final'
+    implementation 'org.glassfish:jakarta.el:4.0.2'
+}

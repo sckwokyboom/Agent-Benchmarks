@@ -1,0 +1,5 @@
+dependencies {
+    api project(':bench-core')
+    implementation project(':bench-io')
+    implementation 'com.github.javaparser:javaparser-core:3.26.3'
+}

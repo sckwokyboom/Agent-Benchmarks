@@ -1,0 +1,83 @@
+dataset:
+  project_path: "./fixed-project"
+  project_id: "fixed-project"
+  break_types:
+    SWAP_ARGS: 0.5
+    DROP_ARG: 0.3
+    ADD_ARG: 0.2
+  add_arg_expressions: ["null", "0", "\"\""]
+  filters:
+    min_line_length: 4
+    max_line_length: 300
+    max_context_chars: 8000
+    file_extensions: [".java"]
+    sample_limit: 100
+  context_window_lines: 12
+  quick_parse_validation: true
+
+masking:
+  strategy: "DELETE_LINE_SPAN"
+  context_window: 12
+
+retrieval:
+  index_unit: "method"
+  retrievers: ["lucene-bm25"]
+  top_k: 5
+  leakage_prevention:
+    enabled: true
+  chunk_lines: 30
+
+augmentation:
+  blocks: ["retrieved_code", "conventions"]
+  max_tokens_total: 2048
+  truncate_strategy: "drop-low-priority"
+  conventions:
+    - "Return only one fixed Java line."
+
+generation:
+  endpoint: "http://127.0.0.1:1"
+  model: "unavailable-model"
+  decoding_params:
+    temperature: 0.0
+    top_p: 1.0
+    n: 1
+  generation_concurrency: 2
+  timeout_seconds: 1
+  retries: 0
+  retry_backoff_ms: 0
+  extraction_rules:
+    prefer_java_code_block: true
+    fallback_regex: "^([^\\r\\n]+)"
+    fallback_first_line: true
+
+metrics:
+  metrics: ["exact_match", "edit_similarity", "compilability"]
+  normalization:
+    aggressive_trim: true
+    normalize_whitespace: true
+    google_java_format: true
+  compile:
+    mode: "file"
+    command_file: "javac"
+    command_module: "./gradlew :compileJava --no-daemon"
+    command_project: "./gradlew compileJava --no-daemon"
+    timeout_seconds: 30
+    isolation: "per_batch"
+  tests:
+    enabled: false
+    gradle_command: "./gradlew test --no-daemon"
+    maven_command: "mvn test"
+    timeout_seconds: 120
+
+execution:
+  batch_size: 32
+  retrieval_workers: 2
+  metrics_workers: 1
+  output_dir: "../runs"
+  shuffle: true
+  shuffle_seed: 42
+  shuffle_buckets: 16
+  resume: false
+  start_from_stage: "DATASET"
+  reuse_from_run: null
+  ram_limit_mb: 2048

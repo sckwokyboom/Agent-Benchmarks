@@ -1,0 +1,6 @@
+dependencies {
+    api project(':bench-core')
+    implementation project(':bench-io')
+    implementation 'org.springframework:spring-webflux:6.2.1'
+    implementation 'io.projectreactor.netty:reactor-netty-http:1.2.1'
+}

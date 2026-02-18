@@ -1,0 +1,10 @@
+dependencies {
+    api project(':bench-core')
+    implementation project(':bench-io')
+    implementation project(':bench-dataset')
+    implementation project(':bench-retrieval')
+    implementation project(':bench-augmentation')
+    implementation project(':bench-llm')
+    implementation project(':bench-metrics')
+    implementation 'org.springframework:spring-context:6.2.1'
+}

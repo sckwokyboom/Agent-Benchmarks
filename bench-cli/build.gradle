@@ -1,0 +1,28 @@
+plugins {
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
+}
+
+dependencies {
+    implementation project(':bench-runner')
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'info.picocli:picocli:4.7.6'
+    implementation 'info.picocli:picocli-spring-boot-starter:4.7.6'
+
+    annotationProcessor 'info.picocli:picocli-codegen:4.7.6'
+}
+
+springBoot {
+    mainClass = 'dev.codefixes.bench.cli.BenchApplication'
+}
+
+tasks.named("bootRun") {
+    jvmArgs(
+            "--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED"
+    )
+}

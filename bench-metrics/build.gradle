@@ -1,0 +1,5 @@
+dependencies {
+    api project(':bench-core')
+    implementation project(':bench-io')
+    implementation 'com.google.googlejavaformat:google-java-format:1.24.0'
+}
